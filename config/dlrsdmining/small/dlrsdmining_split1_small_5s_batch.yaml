@@ -1,0 +1,64 @@
+Data:
+  data_root: /data/seekyou/Data/lcml+data/I+L
+  train_list: /data/seekyou/Algos/FSSAM/lists/dlrsdmining/dlrsd_mining_data_list.txt
+  val_list: /data/seekyou/Algos/FSSAM/lists/dlrsdmining/dlrsd_mining_data_list.txt
+  classes: 2
+
+Train:
+  # Aug
+  train_h: 512
+  train_w: 512
+  val_size: 512
+  scale_min: 0.8  # minimum random scale
+  scale_max: 1.2 # maximum random scale
+  rotate_min: -45  # minimum random rotate
+  rotate_max: 45  # maximum random rotate
+  ignore_label: 255
+  padding_label: 255
+  # Dataset & Mode
+  split: 1
+  shot: 5
+  agg_strategy: logit_weighted #'feature_avg', 'logit_avg', 'logit_weighted'
+  data_set: 'dlrsdmining'
+  use_split_coco: False # True means FWB setting
+  # Optimizer
+  batch_size: 8 # batch size for training (bs8 for 1GPU)
+  base_lr: 0.0001    # 0.001 for AdamW
+  epochs: 80
+  start_epoch: 0
+  stop_interval: 15 # stop when the best result is not updated for "stop_interval" epochs
+  index_split: -1 # index for determining the params group with 10x learning rate
+  power: 0.9 # 0 means no decay
+  momentum: 0.9
+  weight_decay: 0.0  # 0.0 for AdamW (by default)
+  warmup: False
+  # Viz & Save & Resume
+  print_freq: 20
+  save_freq: 10
+  resume: # path to latest checkpoint (default: none, such as epoch_10.pth)  
+  # Validate
+  evaluate: True
+  SubEpoch_val: False # val at the half epoch
+  fix_random_seed_val: True
+  batch_size_val: 1
+  resized_val: True
+  ori_resize: True  # use original label for evaluation
+  # Else
+  workers: 16
+  fix_bn: True
+  manual_seed: 321
+  seed_deterministic: False
+  zoom_factor: 8  # zoom factor for final prediction during training, be in [1, 2, 4, 8]
+
+Method:
+  layers: 50  # Resnet in PSPNet
+  vgg: False
+  sam2_type: 'small'
+  sam2_weight: './pretrained/sam2_hiera_small.pt'  # sam2_hiera_tiny.pt / sam2_hiera_small.pt / sam2_hiera_base_plus.pt / sam2_hiera_large.pt
+  sam2_config: 'sam2_hiera_s.yaml'  # sam2_hiera_t.yaml / sam2_hiera_s.yaml / sam2_hiera_b+.yaml / sam2_hiera_l.yaml
+  aux_weight1: 1.0
+  aux_weight2: 1.0
+
+Test_Finetune:
+  weight: train5_epoch_41_0.6155.pth # load weight for fine-tuning or testing (such as win8_train_epoch_43_0.6753.pth)
+  ann_type: 'mask' # mask/bbox
