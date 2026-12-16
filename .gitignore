@@ -1,0 +1,32 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+*.so
+*.pyd
+
+# Datasets, checkpoints, and run artifacts
+data/
+checkpoints/
+weights/
+runs/
+exp/
+outputs/
+visualizations/
+*.pth
+*.pt
+*.ckpt
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

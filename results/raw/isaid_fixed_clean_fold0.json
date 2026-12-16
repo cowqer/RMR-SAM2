@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "protocol": "fixed_episodes",
+  "dataset": "isaid",
+  "split": 0,
+  "shot": 1,
+  "checkpoint": "train_epoch_2_0.6213.pth",
+  "checkpoint_epoch": 2,
+  "creation_time_utc": "2026-12-16T09:43:57.199880+00:00",
+  "git_commit": null,
+  "torch_version": "2.5.1",
+  "device": "cuda",
+  "episodes": 2809,
+  "per_class_iou": [
+    0.5566372317588646,
+    0.7612542365262979,
+    0.6981243005717422,
+    0.7685191102207253,
+    0.45662051175742707
+  ],
+  "intersections": [
+    11235339,
+    2777532,
+    2975692,
+    11244479,
+    1709284
+  ],
+  "unions": [
+    20184311,
+    3648626,
+    4262410,
+    14631359,
+    3743336
+  ],
+  "category_miou": 0.6482310781670114,
+  "foreground_iou": 0.6443361079811376,
+  "background_iou": 0.892780418503226,
+  "fbiou": 0.7685582632421818,
+  "piou": 0.6443361079811376,
+  "episodes_total": 2809,
+  "complete": true,
+  "loss": 0.3666445020508007,
+  "duration_sec": 1559.0465425029397,
+  "class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "config_file": "configs/isaid_dinov3_small_1shot.yaml",
+  "result_type": "clean_reproduction"
+}

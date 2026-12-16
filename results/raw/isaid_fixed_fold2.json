@@ -1,0 +1,37 @@
+﻿{
+  "episodes": 3123,
+  "complete": true,
+  "per_class_iou": [
+    0.5606412173373936,
+    0.3934035007755971,
+    0.6649135245410943,
+    0.790784348601067,
+    0.3707486951084148
+  ],
+  "intersections": [
+    491938,
+    365964,
+    16993554,
+    10821490,
+    9491600
+  ],
+  "unions": [
+    877456,
+    930251,
+    25557540,
+    13684502,
+    25601169
+  ],
+  "category_miou": 0.5560982572727133,
+  "pooled_foreground_iou": 0.5726034561144379,
+  "config": "config/isaid/small/legacy_bs888_20261029_143815/fold2.yaml",
+  "checkpoint": "exp/isaid/RMR_SAM2_DINOv3/split2/small/snapshot/train_epoch_23_0.6005.pth",
+  "checkpoint_epoch": 23,
+  "arch": "RMR_SAM2_DINOv3",
+  "fold": 2,
+  "shot": 1,
+  "num_refine": 3,
+  "dino_input_size": 640,
+  "dino_feature_grid": 40,
+  "fixed_episodes": "lists/isaid/val/fixed_1shot_fold2.txt"
+}

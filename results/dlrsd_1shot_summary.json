@@ -1,0 +1,30 @@
+{
+  "dataset": "DLRSD-Mining-6^i",
+  "shot": 1,
+  "prior": "DINOv2 ViT-B/14",
+  "sam2": "Hiera-Small",
+  "protocol": {
+    "description": "Legacy test.py protocol: 1,000 episodes, seed 321. This is not the 2,684-episode fixed fold-0 manifest.",
+    "raw_files": [
+      "raw/dlrsd_legacy_fold0.json"
+    ]
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "episodes": 1000,
+      "category_miou": 0.4560988247394562,
+      "fbiou": 0.5584163665771484,
+      "piou": 0.3835175931453705,
+      "per_class_iou": [
+        0.5620735883712769,
+        0.30174520611763,
+        0.46815165877342224,
+        0.31324756145477295,
+        0.5025917887687683,
+        0.5887832045555115
+      ]
+    }
+  ],
+  "note": "No trained RMR-SAM2 result was archived for folds 1 or 2, or for the fixed DLRSD manifests."
+}

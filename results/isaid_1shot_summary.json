@@ -1,0 +1,108 @@
+{
+  "dataset": "iSAID-5^i",
+  "shot": 1,
+  "prior": "DINOv3 ViT-L/16, LVD1689M",
+  "sam2": "Hiera-Small",
+  "protocols": {
+    "legacy": {
+      "description": "Original train.py validate path: shuffled episodes with an iteration-indexed prior cache.",
+      "raw_files": [
+        "raw/isaid_legacy_fold0.json",
+        "raw/isaid_legacy_fold1.json",
+        "raw/isaid_legacy_fold2.json"
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "episodes": 3010,
+          "category_miou": 0.6212936043739319,
+          "fbiou": 0.7573493123054504,
+          "piou": 0.6208590865135193
+        },
+        {
+          "fold": 1,
+          "episodes": 2024,
+          "category_miou": 0.5229424834251404,
+          "fbiou": 0.6876170635223389,
+          "piou": 0.5105797648429871
+        },
+        {
+          "fold": 2,
+          "episodes": 3122,
+          "category_miou": 0.6004627346992493,
+          "fbiou": 0.7050583362579346,
+          "piou": 0.5775788426399231
+        }
+      ],
+      "mean": {
+        "category_miou": 0.581566274166107,
+        "fbiou": 0.716674904028575,
+        "piou": 0.569672564665476
+      }
+    },
+    "fixed": {
+      "description": "Deterministic fixed episodes from lists/isaid/val/fixed_1shot_fold*.txt. The archived evaluator did not write FBIoU for this protocol.",
+      "raw_files": [
+        "raw/isaid_fixed_fold0.json",
+        "raw/isaid_fixed_fold1.json",
+        "raw/isaid_fixed_fold2.json"
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "episodes": 2809,
+          "category_miou": 0.6473123688870382,
+          "piou": 0.6439064200510093,
+          "per_class_iou": [
+            0.5568457754794363,
+            0.7614253218147616,
+            0.6938278508155747,
+            0.7684334332886785,
+            0.45602946303674
+          ]
+        },
+        {
+          "fold": 1,
+          "episodes": 2184,
+          "category_miou": 0.515332986052367,
+          "piou": 0.5299172930771953,
+          "per_class_iou": [
+            0.38541774616977487,
+            0.5786413145114218,
+            0.6826455172186057,
+            0.5780311780664941,
+            0.35192917429553877
+          ]
+        },
+        {
+          "fold": 2,
+          "episodes": 3123,
+          "category_miou": 0.5560982572727133,
+          "piou": 0.5726034561144379,
+          "per_class_iou": [
+            0.5606412173373936,
+            0.3934035007755971,
+            0.6649135245410943,
+            0.790784348601067,
+            0.3707486951084148
+          ]
+        }
+      ],
+      "mean": {
+        "category_miou": 0.57291453740404,
+        "piou": 0.582142389747547
+      }
+    }
+  },
+  "reproduction": {
+    "description": "Full fixed-episode fold-0 rerun with the reorganized evaluator.",
+    "raw_file": "raw/isaid_fixed_clean_fold0.json",
+    "checkpoint": "train_epoch_2_0.6213.pth",
+    "episodes": 2809,
+    "category_miou": 0.6482310781670114,
+    "fbiou": 0.7685582632421818,
+    "piou": 0.6443361079811376,
+    "archived_fixed_fold0_category_miou": 0.6473123688870382,
+    "archived_fixed_fold0_piou": 0.6439064200510093
+  }
+}

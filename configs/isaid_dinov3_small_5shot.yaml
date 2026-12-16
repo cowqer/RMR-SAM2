@@ -1,0 +1,62 @@
+﻿experiment:
+  name: isaid_dinov3_small_5shot
+  output_dir: runs
+  seed: 321
+
+data:
+  name: isaid
+  root: ${RMR_DATA_ROOT:-data/iSAID}
+  lists_root: lists
+  split: 0
+  shot: 5
+  input_size: 512
+  workers: 8
+  eval_workers: 4
+  augmentation:
+    scale_min: 0.9
+    scale_max: 1.1
+    rotation_min: -10
+    rotation_max: 10
+    gaussian_blur_prob: 0.5
+    horizontal_flip_prob: 0.5
+
+prior:
+  backbone: dinov3_vitl16
+  input_size: 640
+  weights: ${RMR_DINOV3_WEIGHTS:-checkpoints/dinov3_vitl16_pretrain_lvd1689m_from_timm-30c11095.pth}
+  repo: null
+
+sam2:
+  config: sam2_hiera_s.yaml
+  checkpoint: ${RMR_SAM2_WEIGHTS:-checkpoints/sam2_hiera_small.pt}
+
+memory:
+  num_iterations: 3
+  refine_mode: v1
+  hbm_top_k: 0.3
+  camg_top_k: 0.2
+  use_hbm: true
+  use_camg: true
+  early_stop_eps: 0.0001
+
+training:
+  epochs: 100
+  batch_size: 2
+  lr: 0.0005
+  weight_decay: 0.0
+  amp_dtype: bfloat16
+  lr_scheduler: poly
+  lr_power: 0.9
+  fix_bn: true
+  gradient_clip_norm: 0.0
+  train_refiner_gates: false
+  log_every: 10
+  save_every: 10
+  evaluate_every: 1
+  early_stop_patience: 20
+  max_steps: null
+  resume: null
+  loss_ignore_index: null
+
+evaluation:
+  limit: null

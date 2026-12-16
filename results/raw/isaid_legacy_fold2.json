@@ -1,0 +1,20 @@
+{
+  "protocol": "original train.py validate, mode=val, shuffled, iteration-index prior cache",
+  "complete": true,
+  "fold": 2,
+  "shot": 1,
+  "episodes": 3122,
+  "workers": 16,
+  "seed": 321,
+  "checkpoint": "exp/isaid/RMR_SAM2_DINOv3/split2/small/snapshot/train_epoch_23_0.6005.pth",
+  "checkpoint_epoch": 23,
+  "config": "config/isaid/small/legacy_bs888_20261029_143815/fold2.yaml",
+  "arch": "RMR_SAM2_DINOv3",
+  "category_miou": 0.6004627346992493,
+  "fbiou": 0.7050583362579346,
+  "pooled_foreground_iou": 0.5775788426399231,
+  "loss": 0.4841157853644231,
+  "cache_directory": "priors/isaid/small/dinov3_vitl16/split2/1shot",
+  "cache_files_before": 3122,
+  "cache_files_after": 3122
+}

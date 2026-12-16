@@ -1,0 +1,38 @@
+RMR-SAM2 third-party notices
+============================
+
+Project license
+---------------
+The original RMR-SAM2 research code in this repository is distributed under
+the S-Lab License 1.0.  The license text is in LICENSE.  Some source files were
+adapted from an upstream research codebase released under the same license.
+The S-Lab License permits non-commercial use only; commercial use requires a
+separate arrangement with the copyright holders.
+
+SAM 2
+-----
+The `sam2/` package and `sam2_configs/` directory contain code derived from
+Segment Anything Model 2 (SAM 2), Copyright (c) Meta Platforms, Inc. and
+affiliates, licensed under Apache License 2.0.  A copy of that license is in
+third_party_licenses/SAM2_APACHE-2.0.txt.  The SAM 2 checkpoint is not
+redistributed by this repository.
+
+DINOv2
+------
+DINOv2 is loaded through torch.hub from the upstream repository at runtime.
+No DINOv2 source or weights are redistributed here.  The upstream project is
+licensed under Apache License 2.0; a copy is in
+third_party_licenses/DINOv2_APACHE-2.0.txt.
+
+DINOv3
+------
+The `dinov3/` package is vendored from the DINOv3 code release.  Its license is
+in dinov3/LICENSE and third_party_licenses/DINOv3_LICENSE.md.  The DINOv3
+pretrained weights are not redistributed; obtain them from the upstream
+release and comply with the DINOv3 license.
+
+Datasets
+--------
+iSAID, DLRSD-Mining and their derivative manifests are subject to the terms of
+their respective dataset providers.  Images and labels are not included in
+this repository.

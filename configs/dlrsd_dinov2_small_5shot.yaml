@@ -1,0 +1,62 @@
+﻿experiment:
+  name: dlrsd_dinov2_small_5shot
+  output_dir: runs
+  seed: 321
+
+data:
+  name: dlrsdmining
+  root: ${RMR_DLRSD_ROOT:-data/DLRSD-Mining}
+  lists_root: lists
+  split: 0
+  shot: 5
+  input_size: 512
+  workers: 8
+  eval_workers: 4
+  augmentation:
+    scale_min: 0.8
+    scale_max: 1.2
+    rotation_min: -45
+    rotation_max: 45
+    gaussian_blur_prob: 0.5
+    horizontal_flip_prob: 0.5
+
+prior:
+  backbone: dinov2_vitb14
+  input_size: 560
+  weights: null
+  repo: null
+
+sam2:
+  config: sam2_hiera_s.yaml
+  checkpoint: ${RMR_SAM2_WEIGHTS:-checkpoints/sam2_hiera_small.pt}
+
+memory:
+  num_iterations: 3
+  refine_mode: v1
+  hbm_top_k: 0.3
+  camg_top_k: 0.2
+  use_hbm: true
+  use_camg: true
+  early_stop_eps: 0.0001
+
+training:
+  epochs: 80
+  batch_size: 2
+  lr: 0.0001
+  weight_decay: 0.0
+  amp_dtype: bfloat16
+  lr_scheduler: poly
+  lr_power: 0.9
+  fix_bn: true
+  gradient_clip_norm: 0.0
+  train_refiner_gates: false
+  log_every: 20
+  save_every: 10
+  evaluate_every: 1
+  early_stop_patience: 15
+  max_steps: null
+  resume: null
+  loss_ignore_index: null
+
+evaluation:
+  limit: null
