@@ -36,7 +36,8 @@ images.
 checkpoint with the reorganized evaluator.  It reports category mIoU 64.82,
 FBIoU 76.86, and pIoU 64.43 over 2,809 episodes; the archived fixed fold-0
 values are 64.73 and 64.39 for category mIoU and pIoU.  Its episode count and
-query/support ordering match the archived fixed run.  The remaining difference
+query/support ordering match the archived fixed run.  Absolute host paths were
+removed from the clean result and `config_file` points to the repository YAML.  The remaining difference
 is at the third decimal place and comes from bf16 numerics in the DINO prior;
 the downstream SAM 2 pipeline matches bit-for-bit when the same priors are
 supplied.  See [docs/reproducibility.md](../docs/reproducibility.md) for the
